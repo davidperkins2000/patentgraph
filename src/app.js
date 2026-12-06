@@ -1,7 +1,7 @@
 import { openDb, all, listPatents, getGraph, getIssues, getSheets, sharedTerms } from './db.js';
 import { ingestPdf } from './pipeline.js';
 import { renderGraph, renderToolbar } from './graph.js';
-import { inspectText } from './extract.js';
+import { inspectText, EXTRACTOR_VERSION } from './extract.js';
 import { claimGraph, view } from './claims.js';
 import { renderClaim } from './claimview.js';
 
@@ -20,6 +20,9 @@ const marksKey = id => 'pg-marks-' + patentRow(id)?.sha256;
 const getMarks = id => { try { return { wrongNumerals: [], wrongEdges: [], addNumerals: {}, addEdges: [], ...JSON.parse(localStorage.getItem(marksKey(id)) || '{}') }; } catch { return { wrongNumerals: [], wrongEdges: [], addNumerals: {}, addEdges: [] }; } };
 const saveMarks = (id, m) => localStorage.setItem(marksKey(id), JSON.stringify(m));
 const REL = ['contains', 'connected_to', 'communicates', 'acts_on'];
+
+// the version is the extractor's: one number, shown in the header and the tab title so the running build is obvious
+$('ver').textContent = 'v' + EXTRACTOR_VERSION; document.title = `PatentGraph v${EXTRACTOR_VERSION}`;
 
 const log = msg => { $('log').textContent = msg; };
 

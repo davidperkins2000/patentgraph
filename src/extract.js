@@ -2,7 +2,7 @@
 // Pure functions, no I/O. Everything here is deterministic so graphs are comparable.
 import { expandFigRange } from './segment.js';
 
-export const EXTRACTOR_VERSION = '0.4.1';
+export const EXTRACTOR_VERSION = '0.4.2';
 
 const STOP = new Set(('the a an said this that these those its their his her our each every any all some one two three ' +
   'of to in on at by for from with without within into onto over under between among through via and or nor but if when while ' +

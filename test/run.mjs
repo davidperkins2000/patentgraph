@@ -8,6 +8,7 @@ import { ingestPdf } from '../src/pipeline.js';
 import { layoutText, findSheets } from '../src/pdf.js';
 import { manifest } from '../tools/manifest.mjs';
 import { parseBiblio } from '../src/segment.js';
+import { EXTRACTOR_VERSION } from '../src/extract.js';
 import { claimGraph, diagnose, view } from '../src/claims.js';
 
 mkdirSync('test/out', { recursive: true });
@@ -66,6 +67,10 @@ assert.deepEqual(JSON.parse(readFileSync('corpus.json', 'utf8')), manifest(), 'c
 
 const front = ['(65) Prior Publication Data US 2009/0241072 A1 Sep. 24, 2009', '(10) Patent No.: US 8,046,721 B2'].map(text => ({ text, section: 'other' }));
 assert.equal(parseBiblio(front).docNo, 'US8046721B2', 'a grant is named by its patent number, not its prior publication');
+
+// one version number: package.json, the extractor (shown in the app title) and the changelog agree
+assert.equal(JSON.parse(readFileSync('package.json', 'utf8')).version, EXTRACTOR_VERSION, 'package.json and EXTRACTOR_VERSION differ');
+assert.ok(readFileSync('CHANGELOG.md', 'utf8').includes(EXTRACTOR_VERSION + ' ·'), `CHANGELOG has no line for ${EXTRACTOR_VERSION}`);
 
 const SQL = await initSqlJs();
 const db = openDb(SQL, readFileSync('schema.sql', 'utf8'));

@@ -38,7 +38,8 @@ Corpus: `test/real/*.pdf` (committed and PUBLIC: published patents only; after a
 2. Diagnose by STAGE, in order: (1) paragraphs garbled/merged/two-column mixed → fix `src/pdf.js`; (2) sections/claims wrong → `src/segment.js`; (3) numerals/labels/edges wrong → `src/extract.js`. Never patch a later stage to hide an earlier one.
 3. ONE rule change per iteration. Rerun `npm run check`. Keep only if no patent's score drops and the worst one improves; else revert.
 4. Add the failing case to an `*.expected.json` or `test/run.mjs` so it stays fixed.
-5. Bump `EXTRACTOR_VERSION`; append one line to `CHANGELOG.md`: version · change · score before→after.
+5. Bump the version (`EXTRACTOR_VERSION` and `package.json` together; the app shows it as vX.Y.Z; every change that gets pushed bumps the patch number); append one line to `CHANGELOG.md`: version · change · score before→after.
+5a. Update `docs/assumptions.md` whenever a rule or assumption is added or changed (ID, where, known weakness, what it was tested on); cite the ID in the CHANGELOG line.
 6. Look at it: `npm run shoot [name]` → PNGs in `out/shots/` (graph, inspect, issues per patent); Read the Inspect PNG for the patent being fixed. David reviews live with `npm run dev` → http://localhost:8080/?corpus=1 (re-extracts the corpus on every file save, live-reloads).
 7. Stop and report if two iterations in a row don't improve the score, or the next fix needs a design decision (then plan mode / Opus).
 - No expected file for a patent: use the flags column + Inspect shots; don't invent expectations. David creates them in the browser (✗ wrong / + missing on Inspect and node panels → "Export expected" → drop the file beside the PDF).

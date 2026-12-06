@@ -12,3 +12,4 @@
 - 0.4.0 · events are not nodes (verbal noun used bare before "with"/"between", e.g. "contact"); view(): a step's wording labels edges between structural elements, no step vertex; new Claims tab with a force graph per claim · US8046721 claim 1 nodes P 86→100 R 100; synthetic F1 100→100
 - repo · git + GitHub Pages; corpus.json lists test/real for the static site · no extraction change
 - 0.4.1 · doc number = granted number from INID (10)/(11) "Patent No./Number", ahead of the (65) prior publication · US8046721 US20090241072A1→US8046721B2, US5960411 US005960411A→US5960411A; synthetic F1 100→100
+- 0.4.2 · version shown in the app header and tab title (vX.Y.Z, from EXTRACTOR_VERSION); test keeps package.json, extractor and changelog in step; docs/assumptions.md catalogues the rules and assumptions · no extraction change

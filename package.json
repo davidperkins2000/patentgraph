@@ -1,6 +1,6 @@
 {
   "name": "patentgraph",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "description": "Ingest a patent PDF, extract its internal knowledge graph (components, figures, claims) into SQLite, view with D3. Static, client-side.",
