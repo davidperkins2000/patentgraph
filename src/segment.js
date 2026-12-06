@@ -93,12 +93,20 @@ export function parseFigureCaptions(paras) {
   return caps;
 }
 
+// a US grant names its own number at INID (10)/(11) "Patent No./Number"; that outranks its prior publication (65)
+function grantNo(front) {
+  const m = front.match(/(?:\(1[01]\)|\b1[01])\s*Patent\s+(?:No\.?|Number)\s*:?\s*(?:US\s*)?(\d{1,2},\d{3},\d{3})(?:\s*([ABE]\d?)\b)?/i);
+  if (!m) return null;
+  const digits = m[1].replace(/,/g, ''), kind = m[2] || front.match(new RegExp(`\\bUS0*${digits}([ABE]\\d?)\\b`))?.[1] || '';
+  return 'US' + digits + kind;
+}
+
 export function parseBiblio(paras, filename = '') {
   const all = paras.slice(0, 12).map(p => p.text).join(' \n ');
   let title = null;
   const inid = all.match(/\(54\)\s*([^()]{5,200}?)(?=\s*\(\d{2}\)|$)/);
   if (inid) title = inid[1].trim();
   const doc = all.match(/\b(US|EP|WO|AU|GB|CN|JP|KR|CA|DE|FR)\s?(\d{1,4}[\/ ]?\d{3}[ ,]?\d{3}[ ,]?\d{0,3})\s?([A-C]\d?)?\b/);
-  const docNo = doc ? (doc[1] + doc[2].replace(/[ ,\/]/g, '') + (doc[3] || '')) : null;
+  const docNo = grantNo(paras.slice(0, 40).map(p => p.text).join(' \n ')) || (doc ? (doc[1] + doc[2].replace(/[ ,\/]/g, '') + (doc[3] || '')) : null);
   return { title: title || paras.find(p => p.section === 'other' && p.text.length > 8 && p.text.length < 140)?.text || filename.replace(/\.pdf$/i, ''), docNo };
 }

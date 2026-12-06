@@ -7,6 +7,7 @@ import { openDb, all, getGraph, getIssues, listPatents, sharedTerms } from '../s
 import { ingestPdf } from '../src/pipeline.js';
 import { layoutText, findSheets } from '../src/pdf.js';
 import { manifest } from '../tools/manifest.mjs';
+import { parseBiblio } from '../src/segment.js';
 import { claimGraph, diagnose, view } from '../src/claims.js';
 
 mkdirSync('test/out', { recursive: true });
@@ -62,6 +63,9 @@ assert.equal(claimGraph([{ ...tw[0], text: tw[0].text }, tw[1]], 'touching').con
 
 // the published site loads the corpus from corpus.json
 assert.deepEqual(JSON.parse(readFileSync('corpus.json', 'utf8')), manifest(), 'corpus.json is stale: run npm run manifest');
+
+const front = ['(65) Prior Publication Data US 2009/0241072 A1 Sep. 24, 2009', '(10) Patent No.: US 8,046,721 B2'].map(text => ({ text, section: 'other' }));
+assert.equal(parseBiblio(front).docNo, 'US8046721B2', 'a grant is named by its patent number, not its prior publication');
 
 const SQL = await initSqlJs();
 const db = openDb(SQL, readFileSync('schema.sql', 'utf8'));
