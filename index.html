@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatentGraph</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Patent<span>Graph</span></h1>
+  <nav>
+    <button data-tab="graph" class="on">Graph</button>
+    <button data-tab="claims">Claims</button>
+    <button data-tab="patent">Patent</button>
+    <button data-tab="inspect">Inspect</button>
+    <button data-tab="compare">Compare</button>
+    <button data-tab="issues">Issues</button>
+  </nav>
+  <div class="spacer"></div>
+  <button id="btn-expected" title="Download name.expected.json from the current graph minus your ✗ marks plus your additions">Export expected</button>
+  <button id="btn-open">Open .sqlite</button>
+  <button id="btn-save">Save .sqlite</button>
+  <button id="btn-clear" title="Delete everything in this browser">Clear</button>
+</header>
+<main>
+  <aside id="side">
+    <label id="drop">
+      <input id="file" type="file" accept="application/pdf" multiple hidden>
+      <b>Drop patent PDFs here</b><br><small>or click to choose. Many at once is fine.</small>
+    </label>
+    <div id="log"></div>
+    <ul id="patents"></ul>
+  </aside>
+  <section id="view">
+    <div id="tab-graph">
+      <div id="toolbar"></div>
+      <svg id="svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="tab-claims" hidden>
+      <ol id="claimlist"></ol>
+      <svg id="claimsvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+      <p id="claimtext"></p>
+    </div>
+    <div id="tab-patent" hidden></div>
+    <div id="tab-inspect" hidden></div>
+    <div id="tab-compare" hidden></div>
+    <div id="tab-issues" hidden></div>
+  </section>
+  <aside id="detail"><p class="muted">Click a node to see its evidence.</p></aside>
+</main>
+<div id="lightbox" hidden></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/sql-wasm.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

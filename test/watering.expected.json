@@ -1,0 +1,5 @@
+{
+  "claims": 4,
+  "numerals": {"10":"watering system","12":"controller","14":"water reservoir","16":"pump","18":"moisture sensor","20":"processor","22":"memory","24":"wireless transceiver","26":"mobile device","28":"network","30":"hose","32":"pot assembly","34":"pot","36":"drip emitter","38":"soil","40":"watering schedule","42":"battery"},
+  "edges": [["10","12","contains"],["12","20","contains"],["12","22","contains"],["12","24","contains"],["12","16","connected_to"],["24","26","communicates"],["32","34","contains"]]
+}

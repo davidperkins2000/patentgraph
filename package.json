@@ -1,0 +1,25 @@
+{
+  "name": "patentgraph",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Ingest a patent PDF, extract its internal knowledge graph (components, figures, claims) into SQLite, view with D3. Static, client-side.",
+  "scripts": {
+    "vendor": "node tools/vendor.mjs",
+    "test": "node test/run.mjs",
+    "serve": "node tools/dev.mjs",
+    "check": "node tools/check.mjs",
+    "read": "node tools/read.mjs",
+    "claims": "node tools/claims.mjs",
+    "dev": "node tools/dev.mjs",
+    "shoot": "node tools/shoot.mjs"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "pdfjs-dist": "^4.10.38",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}
