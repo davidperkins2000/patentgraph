@@ -6,6 +6,7 @@
   "description": "Ingest a patent PDF, extract its internal knowledge graph (components, figures, claims) into SQLite, view with D3. Static, client-side.",
   "scripts": {
     "vendor": "node tools/vendor.mjs",
+    "manifest": "node tools/manifest.mjs",
     "test": "node test/run.mjs",
     "serve": "node tools/dev.mjs",
     "check": "node tools/check.mjs",

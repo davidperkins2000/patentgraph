@@ -7,7 +7,8 @@ Drop patent PDFs in the browser; each becomes a small knowledge graph (component
     npm run check                   # scoreboard over test/real + stage dumps in out/
     npm run shoot                   # headless screenshots to out/shots/
 
-Deploy: push to GitHub, Settings → Pages → deploy from branch (root). `vendor/` must be committed.
+Review online: https://davidperkins2000.github.io/patentgraph/?corpus=1 (GitHub Pages, `main` root; every push redeploys).
+After adding a PDF to `test/real/`, run `npm run manifest`. The repository and site are public: published patents only. `vendor/` must be committed.
 Data stays in the browser (IndexedDB). "Save .sqlite" / "Open .sqlite" move it between machines.
 
 Useful SQL (any SQLite client opens the saved file):

@@ -33,7 +33,7 @@ schema.sql       the contract. patents, paragraphs, nodes, edges, issues, patent
 - Reference numerals: label = most-voted phrase before the numeral; conflicts become `issues`.
 
 ## Loop (improve extraction against real patents)
-Corpus: `test/real/*.pdf` (gitignored if confidential) with optional `name.expected.json` beside each. Synthetic `watering` always runs.
+Corpus: `test/real/*.pdf` (committed and PUBLIC: published patents only; after adding one run `npm run manifest`) with optional `name.expected.json` beside each. Synthetic `watering` always runs.
 1. `npm run check` — scoreboard (numerals F1, edges, claims, flags) + dumps to `out/<patent>/1-paragraphs.txt, 2-sections.json, 3-graph.json`. Read only the scoreboard and the worst patent's dumps.
 2. Diagnose by STAGE, in order: (1) paragraphs garbled/merged/two-column mixed → fix `src/pdf.js`; (2) sections/claims wrong → `src/segment.js`; (3) numerals/labels/edges wrong → `src/extract.js`. Never patch a later stage to hide an earlier one.
 3. ONE rule change per iteration. Rerun `npm run check`. Keep only if no patent's score drops and the worst one improves; else revert.

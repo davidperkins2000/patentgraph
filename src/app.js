@@ -34,7 +34,8 @@ async function boot() {
   state.pdfjs.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.mjs';
   refresh();
   if (q.has('corpus')) {
-    const list = await (await fetch('/__manifest')).json().catch(() => []);
+    // the dev server lists test/real live; a static host (GitHub Pages) serves the committed corpus.json
+    const list = await (await fetch(location.hostname === 'localhost' ? '/__manifest' : 'corpus.json', { cache: 'no-store' })).json().catch(() => []);
     for (let i = 0; i < list.length; i++) {
       log(`Corpus ${i + 1}/${list.length}: ${list[i].name}`);
       try { const r = await ingestPdf({ db: state.db, pdfjs: state.pdfjs, data: await (await fetch(list[i].url)).arrayBuffer(), filename: list[i].name }); state.current ??= r.id; }

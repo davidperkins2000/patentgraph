@@ -6,6 +6,7 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { openDb, all, getGraph, getIssues, listPatents, sharedTerms } from '../src/db.js';
 import { ingestPdf } from '../src/pipeline.js';
 import { layoutText, findSheets } from '../src/pdf.js';
+import { manifest } from '../tools/manifest.mjs';
 import { claimGraph, diagnose, view } from '../src/claims.js';
 
 mkdirSync('test/out', { recursive: true });
@@ -58,6 +59,9 @@ assert.ok(ve.links.some(l => lab(l.source) === 'panel' && lab(l.target) === 'loc
 
 const tw = [{ n: 1, deps: [], text: 'A method of sensing, comprising: holding a panel against the touch while the panel is lit.' }, { n: 2, deps: [], text: 'A method comprising: detecting a touch with a panel.' }];
 assert.equal(claimGraph([{ ...tw[0], text: tw[0].text }, tw[1]], 'touching').conds[0]?.marker, 'while', 'a condition survives when an event precedes it in the same wording');
+
+// the published site loads the corpus from corpus.json
+assert.deepEqual(JSON.parse(readFileSync('corpus.json', 'utf8')), manifest(), 'corpus.json is stale: run npm run manifest');
 
 const SQL = await initSqlJs();
 const db = openDb(SQL, readFileSync('schema.sql', 'utf8'));
